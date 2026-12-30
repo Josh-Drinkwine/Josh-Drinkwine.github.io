@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Project three] | Josh Drinkwine</title>
+  <meta name="description" content="[Short description of project three]">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav aria-label="Main">
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <main>
+    <header>
+      <h1>6 Axis Robotic Arm 3D Printer</h1>
+      <p>The end goal of this project is to combine the AR4 robotic arm platform developed by Chris Annin of Annin robotics and an Ender 3 V3 hobby grade 3d printer extruder along with structured light scanner to make a 
+        functioning polymer additive manufacturing cell. A custom slicer will be developed in the CAD software Rhino 3D utilizing the grasshopper pluggin. </p>
+
+  
+    </header>
+
+    <section>
+      <h2>The project is not finished yet and is expected to pass through three stages:</h2>
+      <ul>
+        <li>Stage 1: Robot arm construction</li>
+        <li>Stage 2: Robot arm and extruder integration proof of concept</li>
+        <li>Stage 3: Increase consistancy through upgraded build plate leveling and extruder mounting strategies</li>
+        <li>Stage 4: Integrate a structured light scanning aspect to update build surface to accomadate unexpected geometries</li>
+      </ul>
+
+      <p> Stage 1 and 2 have been completed. Stage 3 and 4 have not. </p>
+      <img src="6DOF_Printer_Rough.jpeg" alt="6 DOF Printer Draft">
+    </section>
+
+    <h2> Stage 1 </h2>
+
+    <p> This stage focuses on the assembly of the AR4 robotic arm kit designed and sold by Annin Robotics. The kit is divided into several sections and each section can be purchased seperately.
+      I opted to not purchase the CNC milled components in order to machine some components myself. 
+    </p>
+
+    <p> </p>
+
+      <p>The link to Annin Robotics homepage can be found here:  </p>
+      <p><a href="https://anninrobotics.com/?srsltid=AY6E960pFrsqP659kASRf2DNcVMPkt8ewS1O-QFD4OmNHJboUWA3xqTm">Annin Robotics Homepage</a> </p>
+
+      <h3> Deviations From Kit</h3>
+
+      <p> There are two major differences between the designed robot and what I did</p>
+      <ul>
+        <li>Change 1: Machined certain components to demonstrate machining knowledge</li>
+        <li>Change 2: Redesigned electronics enclosure for greater flexibility for future additions</li>
+      </ul>
+
+      <p> </p>
+      <section> 
+        <h2> Machining </h2>
+
+        <p> Here are a few images from the machining process:</p>
+
+        <h3> J2 Arm </h3>
+
+        <img src="J2_Arm_OP10.jpeg" alt="J2 Arm OP10">
+        <img src="J2_Arm_OP20.jpeg" alt="J2 Arm OP20">
+
+        <h3> J4 Arm </h3>
+
+        <img src="J4_Arm_OP10.jpeg" alt="J2 Arm OP10">
+        <img src="J4_Arm_OP20.jpeg" alt="J2 Arm OP20">
+
+
+      </section>
+
+      <p> Here are some images of the redesigned electronics enclosure </p>
+
+      <sections> 
+        <h2> Electronics Enclosure </h2>
+
+        <div class="placeholder">Project image</div>
+        <div class="placeholder">Project image</div>
+
+      </sections>
+
+      <section> 
+        <h2> Lessons Learned</h2>
+
+        <p> After building the arm there were several changes I would make to my approach.
+          
+        </p>
+        <ul>
+        <li><h3>I would have bought the machined components</h3></li> 
+          <p> Chosing to machine select components added to my machining knowledge but caused later problems.
+            The robot was more unstable than I anticipated with a significant drop off in repeatability and stability as the robot moves to closer to its maximum reach in the X direction. 
+            The specified payload is around 2kg with all aluminum parts and proper assembly. I predict it to be closer to 1kg with only select compenents machined. 
+            While machining my own parts saved some money and added to skill demonstration, it did not compensate from the time spend making the parts and troubleshooting problems that 
+            shouldent have existed in the first place. This is the main contribution for needing a more elaborate build plate solution as the extruder cannot move on a flat plane
+            as the upper bounds of travel in the X direction are approached. 
+           </p>
+        <li><h3>I would have used shielded wire for the encoder connections</h3></li>
+        <p> When re-designing the electronics enclosure I made a critical mistake that took weeks of time to resolve. I routed the wires that supplied power to the steppar motors and 
+          the wires that carried encoder pulses to the teensy micro controller alongside each other causing noise from the 24V power wires to interfere with the 1.5V signal necessary to trigger a "step"
+          reading at the teensy. This caused many false positives which made the controller think the robot was way out of its limits when it wasent. The controller would flash a "position cant be reached"
+         error when asked to move a half an inch from the home position. 
+          </p>
+
+          <p> When downloading the controll software proved by Annin Robotics there is a program that tests the encoders for any errors during assembly. After running this, I found the encoder values to be 
+            rapidly increasing step counts despite no move commands being sent to the robot. To fix this issue, a custom RC circuit was made for each of the encoder channels (two per encoder) to filter 
+            out the noise from the 24V lines.
+          </p>
+
+          <p> </p>
+
+          <p> Had I properly seperated these two types of wires or used shielded cabling, this problem would not have occured, saving a couple weeks of time</p>
+      </ul>
+      </section>
+
+      <section> 
+        <h2> Stage 2 </h2>
+
+        <p>  The focus of this stage was to prove or disprove if the robot was capable of carrying an extruder, following a designed toolpath, and recieving extrusion commands from a 
+          custom slicer. 
+        </p>
+
+      </section>
+
+      <section> 
+        <h2> Carrying The Extruder </h2>
+
+        <p> The two requirements to quilify holding the extruder a success were:</p>
+
+        <ul>
+        <li>The robot could hold the weight of the extruder at full reach in every cartesian direction</li>
+        <li>The extruder could be removed off of the J6 flange quickly and in a reapeatable fashion in order for the robot to complete a homing calibration</li>
+      </ul>
+      </section>
+
+       <img src="Extruder_Close_Up.jpeg" alt="J2 Arm OP10">
+
+       <p> The arm was able to reach the end of its effective range with significant downward flexion up to 0.5in. To combat this, an adustable build plate will have to be made or more 
+          aluminum parts will need to be fabricated. For the sake of time, the adjustable build plate will be made and more aluminum parts will be fabricated in the future. 
+       </p>
+
+       <p> </p>
+
+       <p>To allow the extruder to be removed and reinstalled quickly and repeatedly, a  red 3D printed adapter was created and bolted to the grey J6 flange. The adapter can accept 
+        a dovetail that is bolted to the steel frame of the extruder. The holes on the extruder were crudely drilled and tapped by hand for the proof of concept. For future iterations, 
+        a larger dovetail will be used and the threaded holes on the extruder will be made with a machine tool. </p>
+
+        <section>
+
+      <section> 
+        <h2> Following a Designed Toolpath</h2>
+
+        
+
+      </section> 
+
+
+
+      <h2>Design</h2>
+      <p>[The goal, and the main choices you made.]</p>
+    </section>
+
+    <section>
+      <h2>Process</h2>
+      <p>[How you made it, and any problems you solved.]</p>
+    </section>
+
+    <section>
+      <h2>Result</h2>
+      <p>[How it turned out, and what you would change.]</p>
+    </section>
+
+    <p><a href="index.html#projects">Back to all projects</a></p>
+  </main>
+
+  <footer>Josh Drinkwine</footer>
+
+</body>
+</html>

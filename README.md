@@ -1,2 +1,2 @@
 # Josh-Drinkwine.github.io
-This repository houses personal project of Josh Drinkwine 
+This repository houses personal projects of Josh Drinkwine 
